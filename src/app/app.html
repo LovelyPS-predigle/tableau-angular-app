@@ -1,0 +1,12 @@
+
+<h1>Angular + Tableau Public</h1>
+
+<p>Click a storm bar to view details</p>
+
+<app-tableau
+  (markClicked)="onStormSelected($event)"
+  (filterUpdated)="onFilterUpdated($event)">
+</app-tableau>
+
+
+<!-- <router-outlet></router-outlet> -->

@@ -1,0 +1,11 @@
+<h2>Details for {{ storm }}</h2>
+
+<tableau-viz
+  [attr.src]="'https://public.tableau.com/views/RegionalSampleWorkbook/Storms?:Storm Name=' + storm"
+  hide-tabs
+  toolbar="hidden"
+  style="width:100%; height:700px;">
+</tableau-viz>
+
+<br />
+<a routerLink="/">⬅ Back</a>

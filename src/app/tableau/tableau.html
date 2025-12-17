@@ -1,0 +1,17 @@
+<tableau-viz
+  [attr.src]="tableauUrl"
+  toolbar="bottom"
+  hide-tabs
+  style="width:100%; height:750px;"
+  (firstinteractive)="onFirstInteractive($event)"
+  (markselectionchanged)="onMarkSelection($event)"
+  (filterchanged)="onFilterChanged($event)"
+  >
+</tableau-viz>
+
+<tableau-viz
+  [attr.src]="tableauUrl2"
+  toolbar="bottom"
+  hide-tabs
+  style="width:100%; height:750px;">
+</tableau-viz>
