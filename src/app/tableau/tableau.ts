@@ -74,7 +74,39 @@ async onFilterChanged(event: any) {
   }
 
   const filters = await worksheet.getFiltersAsync();
-    console.log(filters)
+    // console.log(filters)
+    const allFilters: Record<string, any[]> = {};
+
+  filters.forEach((filter: any) => {
+    const fieldName = filter.fieldName;
+    let values: any[] = [];
+
+    switch (filter.filterType) {
+
+      case 'categorical':
+        values = filter.appliedValues.map((v: any) => v.value);
+        break;
+
+      case 'quantitative':
+        values = [
+          filter.minValue,
+          filter.maxValue
+        ];
+        break;
+
+      case 'relative-date':
+      case 'range':
+        values = filter.appliedValues?.map((v: any) => v.value) || [];
+        break;
+
+      default:
+        values = [];
+    }
+
+    allFilters[fieldName] = values;
+  });
+
+  console.log('All current filters:', allFilters);
 
     // Example: read "Storm Name" filter
     const stormFilter = filters.find(
@@ -91,7 +123,7 @@ async onFilterChanged(event: any) {
       );
     }
 
-    console.log('Current Storm filter:', selectedValues);
+    // console.log('Current Storm filter:', selectedValues);
 
     this.filterUpdated.emit(selectedValues);
   }
